@@ -11,15 +11,23 @@ const { generateGradientSVG } = require('../../core/UnifiedGradientGenerator') a
 };
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-const { APP_URL } = require('../../core/constants') as { APP_URL: string };
+const constants = require('../../core/constants') as {
+  APP_URL: string;
+  SVG_CONTENT_TYPE: string;
+  SVG_CACHE_CONTROL: string;
+  SVG_CDN_CACHE_CONTROL: string;
+};
+
+const { APP_URL, SVG_CONTENT_TYPE, SVG_CACHE_CONTROL, SVG_CDN_CACHE_CONTROL } = constants;
 
 const DOCS_URL = `${APP_URL}/api-docs`;
 const GALLERY_URL = `${APP_URL}/templates`;
 const CREATOR_URL = `${APP_URL}/create`;
 
 function setAiFriendlyHeaders(res: NextApiResponse, requestId: string): void {
-  res.setHeader('Content-Type', 'image/svg+xml');
-  res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  res.setHeader('Content-Type', SVG_CONTENT_TYPE);
+  res.setHeader('Cache-Control', SVG_CACHE_CONTROL);
+  res.setHeader('CDN-Cache-Control', SVG_CDN_CACHE_CONTROL);
   res.setHeader('X-API-Usage', 'free-unlimited-usage');
   res.setHeader('X-Documentation', DOCS_URL);
   res.setHeader('X-Template-Gallery', GALLERY_URL);
