@@ -21,7 +21,7 @@ export default function Document() {
         <meta property="og:title" content="Gradient SVG Generator" />
         <meta
           property="og:description"
-          content="340+ animated gradient SVG banners for your GitHub README — embed a single URL, no install required."
+          content="355 animated gradient SVG banners for your GitHub README — embed a single URL, no install required."
         />
         <meta property="og:url" content="https://gradient-svg-generator.vercel.app/" />
         <meta
@@ -32,7 +32,7 @@ export default function Document() {
         <meta property="og:image:height" content="630" />
         <meta
           property="og:image:alt"
-          content="Gradient SVG Generator — 340+ animated gradient SVG banners"
+          content="Gradient SVG Generator — 355 animated gradient SVG banners"
         />
 
         {/* Twitter card */}
@@ -40,7 +40,7 @@ export default function Document() {
         <meta name="twitter:title" content="Gradient SVG Generator" />
         <meta
           name="twitter:description"
-          content="340+ animated gradient SVG banners for your GitHub README — embed a single URL, no install required."
+          content="355 animated gradient SVG banners for your GitHub README — embed a single URL, no install required."
         />
         <meta
           name="twitter:image"

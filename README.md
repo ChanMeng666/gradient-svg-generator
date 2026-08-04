@@ -4,7 +4,7 @@
 
 # Gradient SVG Generator
 
-340+ animated gradient SVG banners for your GitHub README — embed a single URL, no install required.
+355 animated gradient SVG banners for your GitHub README — embed a single URL, no install required.
 
 [![][github-release-shield]][github-release-link]
 [![][vercel-shield]][vercel-link]

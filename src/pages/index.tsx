@@ -52,10 +52,10 @@ export default function Home() {
     <>
       <GEOHead pageType="home" />
       <Head>
-        <title>Chromaflow — Animated SVG Gradients | Free API, 340+ Templates</title>
+        <title>Chromaflow — Animated SVG Gradients | Free API, 355 Templates</title>
         <meta
           name="description"
-          content="Animated SVG gradient banners for READMEs and headers. 340+ templates, 180+ gradient types, a free /api/svg endpoint — no keys, no sign-up. Point an image tag at it and go."
+          content="Animated SVG gradient banners for READMEs and headers. 355 templates, 180+ gradient types, a free /api/svg endpoint — no keys, no sign-up. Point an image tag at it and go."
         />
         <meta
           name="keywords"
@@ -64,7 +64,7 @@ export default function Home() {
         <meta property="og:title" content="Chromaflow — Animated SVG Gradients, Free API" />
         <meta
           property="og:description"
-          content="340+ animated gradient templates and a free /api/svg endpoint. Living color for READMEs, headers, and banners — no keys, no sign-up."
+          content="355 animated gradient templates and a free /api/svg endpoint. Living color for READMEs, headers, and banners — no keys, no sign-up."
         />
         <meta property="og:url" content="https://chromaflow.vercel.app" />
         <meta property="og:type" content="website" />
@@ -72,7 +72,7 @@ export default function Home() {
         <meta name="twitter:title" content="Chromaflow — Animated SVG Gradients, Free API" />
         <meta
           name="twitter:description"
-          content="340+ animated gradient templates and a free /api/svg endpoint. No keys, no sign-up."
+          content="355 animated gradient templates and a free /api/svg endpoint. No keys, no sign-up."
         />
         <link
           rel="preload"
@@ -97,7 +97,7 @@ export default function Home() {
               variants={reduceMotion ? undefined : itemVariants}
               className="font-mono text-[13px] uppercase tracking-[0.15em] text-muted-foreground"
             >
-              Animated Gradient SVG — Free API — 340+ Templates
+              Animated Gradient SVG — Free API — 355 Templates
             </motion.p>
 
             {/* Middle — the type IS the layout: full-width rotating gradient headline */}
@@ -166,7 +166,7 @@ export default function Home() {
               variants={revealVariants}
               {...revealProps}
             >
-              340+ Templates
+              355 Templates
               <span className="mx-3 text-foreground/40">·</span>
               180+ Gradient Types
               <span className="mx-3 text-foreground/40">·</span>

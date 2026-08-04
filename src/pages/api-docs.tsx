@@ -204,7 +204,7 @@ def generate_gradient_url(text, template='neural-network', height=150):
   ];
 
   const templateLinks = [
-    { label: 'BROWSE 340+ TEMPLATES', href: '/templates' },
+    { label: 'BROWSE 355 TEMPLATES', href: '/templates' },
     { label: 'OPEN THE EDITOR', href: '/create' },
   ];
 

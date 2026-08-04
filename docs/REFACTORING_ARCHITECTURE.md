@@ -53,8 +53,8 @@ mindmap
 
 | Metric            | Count | Description                     |
 | ----------------- | ----- | ------------------------------- |
-| Templates         | 340+  | Pre-designed gradient templates |
-| Categories        | 31    | Template categories             |
+| Templates         | 355   | Pre-designed gradient templates |
+| Categories        | 19    | Template categories             |
 | Gradient Types    | 180+  | Unique gradient effects         |
 | Effect Generators | 21    | Generator modules               |
 | Core Modules      | 7     | Architecture components         |

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Chromaflow is a Next.js 16 application that creates animated SVG gradients with customizable text overlays. It features **340+ templates** across **19 categories** and supports **180+ gradient types** with advanced visual effects.
+Chromaflow is a Next.js 16 application that creates animated SVG gradients with customizable text overlays. It features **355 templates** across **19 categories** and supports **180+ gradient types** with advanced visual effects.
 
 ### Tech Stack
 
@@ -302,6 +302,21 @@ When testing changes:
 6. Test in **incognito mode** to bypass Service Worker cache
 7. Clear Service Worker via DevTools > Application if needed
 
+### The template-count drift guard
+
+`tests/unit/template-count.test.ts` (`npm run test:counts`) derives the catalogue size from
+`TemplateRegistry` and fails if any published claim disagrees with it. **Adding or removing a template
+will turn it red on purpose** — the fix is to update the copy, never the registry.
+
+Two counts exist and only one is publishable: **359** raw entries across the 19
+`src/features/<category>/templates.js` files, minus **4** names defined twice in two different
+categories (`gold-luxury`, `luminance-glow`, `neon-pulse`, `rainbow-wave`), gives the **355** distinct
+templates `getAllTemplates()` actually serves. 355 is the number every surface must state. The four
+collisions are pinned by the test so a fifth shows up as a failure rather than as a silently shadowed
+template.
+
+New copy that states a count must be added to the test's `CLAIM_FILES` list, or it is unguarded.
+
 ## Development Guidelines
 
 ### Language Requirements
@@ -322,7 +337,7 @@ When testing changes:
 
 ### Statistics
 
-- **340+ Templates** across 19 categories
+- **355 Templates** across 19 categories
 - **180+ Gradient Types** with unique effects
 
 ### Gradient Categories
