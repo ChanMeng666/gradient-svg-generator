@@ -75,8 +75,9 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
       timestamp: new Date().toISOString(),
     });
 
-    if (!q.text) {
+    if (q.text === undefined) {
       // No text parameter — return a safe default SVG so embedders get something renderable.
+      // An explicitly empty `text=` is honoured: it renders the gradient with no lettering.
       const defaultSvg = generateGradientSVG({
         text: 'Gradient SVG',
         colors: ['000000'],

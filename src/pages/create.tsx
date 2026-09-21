@@ -196,11 +196,11 @@ export default function Create() {
                   </Button>
                 )}
                 <div className={styles.canvasWrapper}>
-                  <div className="rounded-2xl border border-border bg-white p-3">
-                    {previewUrl && (
-                      <img src={previewUrl} alt="Gradient Preview" className="block rounded-lg" />
-                    )}
-                  </div>
+                  {/* Rendered bare — no frame, no radius — so it matches what a
+                      README shows when the URL is embedded. */}
+                  {previewUrl && (
+                    <img src={previewUrl} alt="Gradient Preview" className="block max-w-full" />
+                  )}
                 </div>
               </div>
 

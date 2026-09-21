@@ -16,7 +16,8 @@ export function usePreviewUrl() {
 
   const previewUrl = useMemo(() => {
     const params = new URLSearchParams({
-      text: currentConfig.text || 'Preview',
+      // An empty string is a valid choice: the gradient renders with no text.
+      text: currentConfig.text ?? '',
       height: String(currentConfig.height || 120),
     });
 

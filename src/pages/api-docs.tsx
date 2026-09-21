@@ -330,7 +330,7 @@ def generate_gradient_url(text, template='neural-network', height=150):
         </section>
 
         {/* 3 — Parameters */}
-        <section className="light-section border-b border-border">
+        <section className="border-b border-border">
           <div className="mx-auto max-w-5xl px-4 py-20 md:py-28">
             <SectionHeading
               counter="02"

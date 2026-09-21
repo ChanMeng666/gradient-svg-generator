@@ -103,6 +103,23 @@
   }
 }
 
+/* Hairline scrollbar for rows whose overflow must stay discoverable
+   (the templates category strip). */
+@utility thin-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+  &::-webkit-scrollbar {
+    height: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
 /* Historically-imported modules disabled pending Tailwind migration:
  * components.css, navbar.css, forms.css, templates.css, newFeatures.css,
  * preview.css, responsive.css, animations.css, landing.css.

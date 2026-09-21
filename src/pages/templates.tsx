@@ -13,6 +13,7 @@ import { cn } from '../lib/utils';
 import useStore from '../store/useStore';
 import TemplatePreviewModal from '../components/features/TemplatePreviewModal';
 import TemplateCard from '../components/features/TemplateCard';
+import ScrollRow from '../components/common/ScrollRow';
 import { getAllTemplates, getCategories, getTemplatesByCategory } from '../utils/templateUtils';
 
 interface TemplateRecord {
@@ -352,7 +353,7 @@ export default function Templates() {
         <div className="sticky top-16 z-30 border-b border-border bg-background/90 backdrop-blur">
           {/* Category pills */}
           <div className="container mx-auto px-4">
-            <div className="-mx-4 overflow-x-auto px-4 scroll-smooth no-scrollbar">
+            <ScrollRow label="Template categories">
               <div className="flex items-center gap-2 py-3 min-w-max">
                 <CategoryPill
                   active={selectedCategory === 'all'}
@@ -370,7 +371,7 @@ export default function Templates() {
                   />
                 ))}
               </div>
-            </div>
+            </ScrollRow>
           </div>
 
           {/* Toolbar */}

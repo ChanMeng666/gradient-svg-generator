@@ -1,5 +1,5 @@
 import { Filter } from 'lucide-react';
-import { Badge } from '../../ui/badge';
+import { cn } from '../../../lib/utils';
 
 export interface SidebarCategory {
   id: string;
@@ -23,16 +23,26 @@ export default function SidebarFilters({ categories, selected, onToggle }: Sideb
         </span>
       </div>
       <div className="flex flex-wrap gap-2">
-        {categories.map((category) => (
-          <Badge
-            key={category.id}
-            variant={selected.includes(category.id) ? 'default' : 'outline'}
-            className="cursor-pointer"
-            onClick={() => onToggle(category.id)}
-          >
-            {category.icon} {category.name}
-          </Badge>
-        ))}
+        {categories.map((category) => {
+          const active = selected.includes(category.id);
+          return (
+            <button
+              key={category.id}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onToggle(category.id)}
+              className={cn(
+                'inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors',
+                active
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border text-muted-foreground hover:border-foreground/40 hover:text-foreground',
+              )}
+            >
+              <span aria-hidden>{category.icon}</span>
+              {category.name}
+            </button>
+          );
+        })}
       </div>
     </div>
   );

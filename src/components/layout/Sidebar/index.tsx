@@ -229,11 +229,15 @@ export default function Sidebar({ templates, categories, onTemplateSelect }: Sid
                               className="group cursor-pointer"
                               onClick={() => onTemplateSelect(template)}
                             >
-                              <div className="relative overflow-hidden rounded-lg border border-border">
+                              <div className="relative flex aspect-[854/120] items-center justify-center overflow-hidden rounded-lg border border-border">
+                                {/* Fixed-aspect frame: badge-style templates render
+                                    narrower/taller SVGs, which would otherwise outgrow
+                                    the virtualizer's fixed ROW_HEIGHT and overlap the
+                                    next row. */}
                                 <img
                                   src={`/api/svg?text=PREVIEW&template=${template.name}&height=120`}
                                   alt={template.displayName}
-                                  className="block w-full"
+                                  className="block max-h-full max-w-full object-contain"
                                   loading="lazy"
                                 />
 

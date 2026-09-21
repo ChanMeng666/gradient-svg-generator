@@ -14,7 +14,7 @@ function normalizeColor(c) {
 
 // ─── 1. createShimmerBadge ───────────────────────────────────────────────────
 function createShimmerBadge(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'Badge';
+  const text = params?.text ?? 'Badge';
   const rawColors = (params && params.colors) || ['6366f1'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 32;
@@ -58,7 +58,7 @@ function createShimmerBadge(stops, animationConfig, animationDuration, params) {
 
 // ─── 2. createTerminalTyping ─────────────────────────────────────────────────
 function createTerminalTyping(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || '$ hello world';
+  const text = params?.text ?? '$ hello world';
   const rawColors = (params && params.colors) || ['a855f7'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 60;
@@ -68,7 +68,7 @@ function createTerminalTyping(stops, animationConfig, animationDuration, params)
   const textWidth = text.length * charWidth;
   const width = Math.round(Math.max(textWidth + 40, 200));
   const headerH = 24;
-  const steps = text.length;
+  const steps = Math.max(text.length, 1);
 
   const content = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
@@ -103,11 +103,14 @@ function createTerminalTyping(stops, animationConfig, animationDuration, params)
 
 // ─── 3. createSkillPills ─────────────────────────────────────────────────────
 function createSkillPills(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'React;Node.js;Python';
+  const text = params?.text ?? 'React;Node.js;Python';
   const rawColors = (params && params.colors) || ['6366f1', 'a855f7', 'ec4899'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 36;
-  const skills = text.split(';').map(s => s.trim()).filter(Boolean);
+  const skills = text
+    .split(';')
+    .map((s) => s.trim())
+    .filter(Boolean);
   const pillHeight = 28;
   const pillPadding = 16;
   const gap = 8;
@@ -151,7 +154,7 @@ function createSkillPills(stops, animationConfig, animationDuration, params) {
 
 // ─── 4. createShimmerBanner ──────────────────────────────────────────────────
 function createShimmerBanner(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'Developed by Claude Code';
+  const text = params?.text ?? 'Developed by Claude Code';
   const rawColors = (params && params.colors) || ['6366f1'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 36;
@@ -194,7 +197,7 @@ function createShimmerBanner(stops, animationConfig, animationDuration, params) 
 
 // ─── 5. createShimmerText ────────────────────────────────────────────────────
 function createShimmerText(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'Shimmer Text';
+  const text = params?.text ?? 'Shimmer Text';
   const rawColors = (params && params.colors) || ['6366f1', 'a855f7'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 60;
@@ -227,7 +230,7 @@ function createShimmerText(stops, animationConfig, animationDuration, params) {
 
 // ─── 6. createGoldBadge ─────────────────────────────────────────────────────
 function createGoldBadge(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'Premium';
+  const text = params?.text ?? 'Premium';
   const height = (params && params.height) || 40;
   const charWidth = 10;
   const padding = 48;
@@ -296,7 +299,7 @@ function createGoldBadge(stops, animationConfig, animationDuration, params) {
 
 // ─── 7. createSocialBadge ────────────────────────────────────────────────────
 function createSocialBadge(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'Follow';
+  const text = params?.text ?? 'Follow';
   const rawColors = (params && params.colors) || ['1DA1F2'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 30;
@@ -346,7 +349,7 @@ function createSocialBadge(stops, animationConfig, animationDuration, params) {
 
 // ─── 8. createRepoCard ──────────────────────────────────────────────────────
 function createRepoCard(stops, animationConfig, animationDuration, params) {
-  const text = (params && params.text) || 'my-repo';
+  const text = params?.text ?? 'my-repo';
   const rawColors = (params && params.colors) || ['24292e', 'f6f8fa'];
   const colors = rawColors.map(normalizeColor);
   const height = (params && params.height) || 48;
@@ -408,5 +411,5 @@ module.exports = {
   createShimmerText,
   createGoldBadge,
   createSocialBadge,
-  createRepoCard
+  createRepoCard,
 };
